@@ -1,0 +1,14 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: inventory-streamer-config
+data:
+  KAFKA_BROKERS: "kafka-service:9092"
+  KAFKA_TOPIC: "inventory.events"
+  KAFKA_GROUP_ID: "inventory-read-model-updater"
+  REDIS_ADDR: "redis-service:6379"
+  REDIS_CACHE_TTL_SECONDS: "300"
+  API_PORT: "8080"
+  # This should be in a Secret in production, but here for completeness
+  API_KEY: "tesla-interview-key-2024"
+  POSTGRES_DSN: "postgres://postgres:postgres@postgres-service:5432/inventory?sslmode=disable"
